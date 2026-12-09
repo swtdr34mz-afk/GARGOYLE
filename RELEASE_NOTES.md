@@ -1,5 +1,6 @@
-**GARGOYLE v0.1.9**
+**GARGOYLE v0.1.10**
 
-- **everything to INIT**: hold SEQ – after 1 s the sound goes back to its factory setting (as before), keep holding to 3 s and everything goes to INIT: all 16 algorithms, SPELL, the four OMEN LFOs, WRATH, the GROOVE knobs and FREEZE. Your snapshots stay.
+- **MIDI CLOCK OUT**: GARGOYLE now sends MIDI clock, START and STOP over USB while it sets the tempo – start the GROOVE and a second FM-1, a drum machine or your DAW plays along.
+- When a clock or START/STOP comes in from outside, GARGOYLE follows it and sends nothing, so two FM-1 wired both ways never restart each other.
 
-Install: download the .fwsc below and flash it with the M-Flasher. Your sounds and snapshots stay.
+Install: download the .fwsc below and flash it with the M-Flasher, or use the ⚡ button on the homepage. Your sounds stay.
