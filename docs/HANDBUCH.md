@@ -121,3 +121,24 @@ ihn zurück; dabei leuchten die belegten Tasten, und unten im Bild zeigt eine kl
 
 Noten auf allen Kanälen, Pitch Bend ±2, CC 1 RUNE, CC 70–73 CURSE, HORDE, RUNE, ALCHEMY, CC 75 WRATH, Clock / Start /
 Stop für den GROOVE.
+
+## MIDI CC
+
+Jeder Regler per MIDI CC (jeder Kanal), dasselbe Schema in jeder swtdr34mz-FM-1-Firmware: K1-K4 jeder Seite, die
+Seiten in ihrer Reihenfolge, ab CC 20; 0..127 über den ganzen Weg des Reglers.
+
+| Seite | K1 | K2 | K3 | K4 |
+|---|---|---|---|---|
+| SUMMON | 20 | 21 | 22 | 23 |
+| GROOVE | 24 | 25 | 26 | 27 |
+| SETUP | 28 | 29 | 30 | 31 |
+| ECHO | 32 | 33 | 34 | 35 |
+| RITUAL | 36 | 37 | 38 | 39 |
+| LORE | 40 | 41 | 42 | 43 |
+| SPELL | 44 | 45 | 46 | 47 |
+| OMEN I | 48 | 49 | 50 | 51 |
+| OMEN II | 52 | 53 | 54 | 55 |
+| OMEN III | 56 | 57 | 58 | 59 |
+| OMEN IV | 60 | 61 | 62 | 63 |
+
+**PROGRAM CHANGE** 0..n wählt den Algorithmus (1 = das zweite usw.). Die bisherigen CCs bleiben (1 RUNE, 70-73, 75 WRATH).

@@ -1,0 +1,25 @@
+# MIDI CC and PROGRAM CHANGE (the scheme of every swtdr34mz FM-1 firmware: CC 20-23 the first page's knobs, then 4 a page)
+#   build/host/gargoyle_host tests/midi.txt build/host
+wait 4500
+expect algo 0
+midi C0 03 00
+wait 50
+expect algo 3
+midi C0 00 00
+wait 50
+expect algo 0
+# SUMMON's first knob (CURSE) from CC 20
+midi B0 14 00
+wait 50
+expect kv00 0
+midi B0 14 7F
+wait 50
+expect kv00 127
+# SETUP (the third page): CC 31 its TUNE, 52..76
+midi B0 1F 7F
+wait 50
+expect kv23 76
+# ECHO (the fourth page): CC 32
+midi B0 20 40
+wait 50
+expect kv30 64

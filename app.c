@@ -1604,6 +1604,35 @@ void app_init(void)
     ui.read_k = -1;
 }
 
+/* MIDI CC, dasselbe Schema in jeder swtdr34mz-FM-1-Firmware: die vier Regler jeder Seite, in der Reihenfolge der Seiten,
+ * ab CC 20 - SUMMONs auf 20-23, GROOVEs auf 24-27 usw.; 0..127 über den ganzen Weg. PROGRAM CHANGE wählt den Algorithmus.
+ * Sie kommen im Audio-Interrupt an und werden in app_frame erledigt. */
+#define CC_FIRST 20
+#define CQ 32
+static volatile uint32_t cq[CQ], cq_w, cq_r;
+static void cc_in(uint32_t n, uint32_t v)
+{
+    int pg, k, x;
+    uint8_t *p;
+    if (n < CC_FIRST || n >= CC_FIRST + 4u * NPAGES)
+        return;
+    pg = (int)(n - CC_FIRST) / 4;
+    k = (int)(n - CC_FIRST) % 4;
+    p = kval(pg, k);
+    x = PAGE_SRC[pg] == SRC_G && PAGE_IDX[pg][k] == GR_TUNE ? 52 + ((int)v * 24 + 63) / 127 : (int)v;   /* TUNE: ±12 */
+    if (*p == (uint8_t)x)
+        return;
+    *p = (uint8_t)x;
+    if (PAGE_SRC[pg] == SRC_G)
+        push_groove();
+    else
+        push_params();
+    dirty();
+    if (pg == ui.page)
+        ui.knob_at[k] = plat_ms();
+    ui.redraw |= R_ROW0 | R_ROW1 | R_ROW2 | R_ROW3 | R_HEAD | R_READ;
+}
+
 static void midi_cc(int cc, int v)       /* im Audio-Interrupt */
 {
     uint8_t o[FK_NP];
@@ -1650,7 +1679,10 @@ static void midi_in(void)                /* im Audio-Interrupt: Noten, Pitch Ben
             fk_bend(((float)(int)(d2 << 7 | d1) - 8192.0f) * (2.0f / 8192.0f));
         else if (ty == 0xB0u && (d1 == 123u || d1 == 120u))
             fk_all_off();
-        else if (ty == 0xB0u)
+        else if ((ty == 0xB0u && d1 >= CC_FIRST && d1 < CC_FIRST + 4u * NPAGES) || ty == 0xC0u) {
+            if (cq_w - cq_r < CQ)        /* die Regler (CC 20 ...), PROGRAM CHANGE: für app_frame */
+                cq[cq_w++ % CQ] = pkt;
+        } else if (ty == 0xB0u)
             midi_cc((int)d1, (int)d2);
     }
 }
@@ -1771,6 +1803,14 @@ void app_frame(void)
     input();
     lights();
     ui.frame++;
+    while (cq_r != cq_w) {               /* MIDI CC / PROGRAM CHANGE aus dem Audio-Interrupt */
+        uint32_t q = cq[cq_r % CQ];
+        cq_r++;
+        if ((q >> 8 & 0xF0u) == 0xB0u)
+            cc_in(q >> 16 & 0x7Fu, q >> 24 & 0x7Fu);
+        else if ((q >> 16 & 0x7Fu) != set.algo)
+            algo_set((int)((q >> 16 & 0x7Fu) % FK_NALGO));
+    }
     if (midi_touched) {
         midi_touched = 0;
         dirty();
@@ -1865,6 +1905,10 @@ void app_frame(void)
 int app_expect(const char *what, int *got)
 {
     uint8_t o[FK_NP];
+    if (!strncmp(what, "kv", 2) && what[2] >= '0' && what[2] <= '9' && what[3] >= '0' && what[3] <= '3') {   /* kvPK: Seite P, Regler K */
+        *got = *kval(what[2] - '0', what[3] - '0');
+        return 1;
+    }
     if (!strncmp(what, "batt", 4) && what[4] >= '0' && what[4] <= '9') {   /* battN: den Akku vorgeben (Tests) */
         ui.batt_test = (uint8_t)(what[4] - '0');
         ui.redraw |= R_FOOT;

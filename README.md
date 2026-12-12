@@ -50,3 +50,11 @@ build/host` (also `groove`, `algos`, `snaps`, `battery`). The pictures: `python3
 ## Licence
 
 MPL-2.0. The serif font is Liberation Serif (SIL OFL 1.1). See [CREDITS.md](CREDITS.md).
+
+## v0.2.0: MIDI CC
+
+<!-- no-announce -->
+Every knob from MIDI CC: each page's K1-K4 in the pages' order from CC 20 (SUMMON 20-23 ... OMEN IV 60-63),
+0..127 over the knob's range - the scheme all swtdr34mz FM-1 firmwares share. PROGRAM CHANGE picks the algorithm.
+(Thanks eighthblackbird for the wish!)
+
