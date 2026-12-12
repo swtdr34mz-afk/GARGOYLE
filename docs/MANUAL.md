@@ -29,3 +29,24 @@ tuned to the drone. DENSITY, BREATH, DISTANCE, TEMPO; SETUP: LEVEL, HUMAN, FOLLO
 
 **More:** PLAY HOLD, ARP FREEZE, SAVE, 27 snapshots (SAVE / SEL + any key). MIDI: notes,
 pitch bend ±2, CC 1 RUNE, CC 70–73 CURSE HORDE RUNE ALCHEMY, CC 75 WRATH, clock / start / stop.
+
+## MIDI CC
+
+Every knob from MIDI CC (any channel), the same scheme in every swtdr34mz FM-1 firmware: each page's K1-K4, the
+pages in their order, from CC 20 up; 0..127 spread over the knob's range.
+
+| page | K1 | K2 | K3 | K4 |
+|---|---|---|---|---|
+| SUMMON | 20 | 21 | 22 | 23 |
+| GROOVE | 24 | 25 | 26 | 27 |
+| SETUP | 28 | 29 | 30 | 31 |
+| ECHO | 32 | 33 | 34 | 35 |
+| RITUAL | 36 | 37 | 38 | 39 |
+| LORE | 40 | 41 | 42 | 43 |
+| SPELL | 44 | 45 | 46 | 47 |
+| OMEN I | 48 | 49 | 50 | 51 |
+| OMEN II | 52 | 53 | 54 | 55 |
+| OMEN III | 56 | 57 | 58 | 59 |
+| OMEN IV | 60 | 61 | 62 | 63 |
+
+**PROGRAM CHANGE** 0..n picks the algorithm (1 = the second, and so on). The CCs from before stay as they were (1 RUNE, 70-73, 75 WRATH).
